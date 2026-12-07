@@ -54,7 +54,7 @@ html.has-cursor, html.has-cursor *{cursor:none!important}
 #loader .tag{position:absolute;top:calc(env(safe-area-inset-top,0px) + 1.25rem);left:var(--gl);right:var(--gr);display:flex;justify-content:space-between}
 
 /* cursor */
-.cur{position:fixed;left:0;top:0;z-index:90;pointer-events:none;mix-blend-mode:difference}
+.cur{position:fixed;left:0;top:0;z-index:100;pointer-events:none;mix-blend-mode:difference}
 .cur .dot{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff}
 .cur .ring{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:1px solid rgba(255,255,255,.7);display:grid;place-items:center;transition:width .35s var(--e-out),height .35s var(--e-out),margin .35s var(--e-out),background-color .25s ease,border-color .25s ease}
 .cur .ring span{font:600 .5rem/1 var(--f-m);letter-spacing:.06em;text-transform:uppercase;color:#000;opacity:0;transition:opacity .2s ease}

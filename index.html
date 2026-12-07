@@ -1180,7 +1180,7 @@ function show(i){idx=(i+figs.length)%figs.length;var f=figs[idx],ph=$('.ph',f).c
   var im=$('img',ph);if(im){im.removeAttribute('loading');im.style.transform='';im.addEventListener('error',function(){im.classList.add('broken')})}
   var cap=$('figcaption',f).childNodes;$('#lbn').textContent=String(idx+1).padStart(2,'0')+' / '+String(figs.length).padStart(2,'0');
   $('#lbt').textContent=(cap[1]&&cap[1].textContent)||'';$('#lbc').textContent='Khashab Atelier · '+((cap[2]&&cap[2].textContent)||'')}
-function open(i){window.__sfx&&window.__sfx('pop');lastFocus=document.activeElement;show(i);lb.classList.add('on');$('#lbx').focus();window.__lenis&&window.__lenis.stop()}
+function open(i){window.__sfx&&window.__sfx('pop');var c=$('#cur');if(c)c.classList.remove('big');lastFocus=document.activeElement;show(i);lb.classList.add('on');$('#lbx').focus();window.__lenis&&window.__lenis.stop()}
 function close(){window.__sfx&&window.__sfx('popBack');lb.classList.remove('on');window.__lenis&&window.__lenis.start();lastFocus&&lastFocus.focus&&lastFocus.focus()}
 window.__bindGal=function(list){figs=list;figs.forEach(function(f,i){f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','Open render '+(i+1));f.dataset.cur='Open';
   f.addEventListener('click',function(){open(i)});f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}})})};

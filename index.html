@@ -327,7 +327,7 @@ section{position:relative}
 @media (hover:none){.ix-pv{display:none}}
 @media (prefers-reduced-motion:reduce){.pg *,.pg-wipe{animation:none!important}.pg-h .c,.pg-fig,.pg-art,.ix-list li,.pg-meta li{transition:none!important;transform:none!important;opacity:1!important;clip-path:none!important;translate:none!important}.pg-lead .w{opacity:1;transform:none}.pg-meta li::before{transform:scaleX(1)}}
 
-/* swap-later slot */
+\n/* Clockwork Arachnid motion plate */\n.cw-card-video,.cw-detail-video{display:block;width:100%;height:100%;object-fit:cover;background:#100b08}\n.cw-detail-video{position:absolute;inset:0}\n.pg-clockwork{position:relative}\n.pg-clockwork figcaption{position:absolute;left:1rem;right:1rem;bottom:1rem;z-index:2}\n/* swap-later slot */
 .slot{position:absolute;top:1rem;left:1.1rem;z-index:2;padding:.45rem .7rem;border-radius:999px;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);color:rgba(255,255,255,.75);pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
 .pg-slot{position:relative;display:grid;place-items:center;text-align:center;padding:2rem;aspect-ratio:16/9;border-radius:18px;overflow:hidden;margin-top:clamp(3rem,7vw,6rem);background:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 14px,transparent 14px 28px),radial-gradient(70% 90% at 30% 30%,#2a1a0a,#0e0805);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
 .pg-slot b{display:block;font:800 clamp(1.4rem,3.4vw,3rem)/1 var(--f-x);font-variation-settings:"wdth" 120;text-transform:uppercase;letter-spacing:-.02em;color:#fff;margin-bottom:.8rem}
@@ -616,7 +616,7 @@ html::-webkit-scrollbar-corner{background:transparent}
       <div class="cap"><div><div class="tag"><span class="chip">3D environment</span><span class="chip">Blender</span></div><h3>Blade on<br>the Hill</h3></div><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </a>
     <a class="panel" data-cur="Open" data-p="arachnid" href="#/p/arachnid">
-      <canvas data-plate="clock" aria-hidden="true"></canvas><span class="slot m" data-slot="clockwork">Placeholder · render coming</span>
+      <canvas data-plate="clock" aria-hidden="true"></canvas><span class="slot m" data-slot="clockwork">Loading · Clockwork Arachnid</span>
       <div class="cap"><div><div class="tag"><span class="chip">3D render</span><span class="chip">CGI</span></div><h3>The Clockwork<br>Arachnid</h3></div><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </a>
     <a class="panel" data-cur="Open" data-p="khashab" href="#/p/khashab">
@@ -1312,7 +1312,7 @@ function build(id){var d=P[id];if(id==='arachnid'&&window.__cwImg){d.img=window.
  '<div class="pg-sub"><p>'+esc(d.note)+'</p>'+badge()+'</div></header>'+
  '<div class="pg-rb" aria-hidden="true">'+marquee(d.t.join(' '))+marquee(d.tag.join(' · '))+'</div>'+
  '<section class="pg-b"><div class="pg-in"><p class="pg-lead" id="pgl">'+leadHTML(d.lead)+'</p><ul class="pg-meta">'+d.meta.map(function(m,i){return '<li style="--i:'+i+'"><span class="m">'+esc(m[0])+'</span><span>'+esc(m[1])+'</span></li>'}).join('')+'</ul></div>'+
- (d.slot&&!d.img?'<div class="pg-slot"><div><b>Render coming soon</b><span class="m">Drop <i>media/clockwork-arachnid.jpg</i> in the media folder and this frame fills itself</span></div></div>':'')+
+ (d.slot&&!d.img?'<figure class="pg-fig pg-clockwork" style="margin-top:clamp(3rem,7vw,6rem);aspect-ratio:16/9;overflow:hidden;border-radius:18px"><video class="cw-detail-video" src="media/clockwork-arachnid.mp4" muted autoplay loop playsinline preload="metadata" aria-label="The Clockwork Arachnid mechanical spider animation"></video><figcaption><span class="m">Mechanical study · Blender</span><span class="m">The Clockwork Arachnid</span></figcaption></figure>':'')+
  (d.stages?stagesHTML():'')+
  (d.img&&!d.stages&&!d.kh?'<figure class="pg-fig" data-tilt style="margin-top:clamp(3rem,7vw,6rem);aspect-ratio:'+(d.art==='wide'?'16/9':'4/5')+';max-width:'+(d.art==='wide'?'100%':'min(100%,640px)')+';margin-inline:'+(d.art==='wide'?'0':'auto')+'"><img src="'+d.img+'" alt="" loading="lazy"><figcaption><span class="m">Full frame</span><span class="m">'+esc(d.t.join(' '))+'</span></figcaption></figure>':'')+
  (d.vids?'<div class="pg-row r2">'+d.vids.map(function(v){return '<figure class="pg-fig" style="aspect-ratio:'+v[3]+'"><video muted loop playsinline preload="none" data-src="'+v[0]+'" poster="'+v[1]+'" aria-label="'+esc(v[2])+'"></video><figcaption><span class="m">'+esc(v[2])+'</span></figcaption></figure>'}).join('')+'</div>':'')+
@@ -1399,9 +1399,9 @@ $$('img[data-from]').forEach(function(im){var q=$(SRC[im.dataset.from]);if(q)im.
 var v=$('.cm.c2 video');if(v){var tc=$('#tcr'),fr=$('#fr');
  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;var p=v.play();p&&p.catch&&p.catch(function(){})}else v.pause()})},{threshold:.2}).observe(v);
  v.addEventListener('timeupdate',function(){var t=v.currentTime,f=Math.floor(t*24);tc.textContent='00:0'+Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');fr.textContent='F '+String(f+1).padStart(4,'0')})}
-/* Clockwork Arachnid: drop media/clockwork-arachnid.jpg next to index.html and every placeholder swaps itself out */
-var CW='media/clockwork-arachnid.jpg',pr=new Image();
-pr.onload=function(){window.__cwImg=CW;var panel=$('.panel[data-p="arachnid"]');if(panel){var c=$('canvas',panel),sl=$('.slot',panel);var im=document.createElement('img');im.className='plate';im.alt='The Clockwork Arachnid render';im.src=CW;im.style.cssText='object-fit:cover';c.replaceWith(im);sl&&sl.remove()}};
-pr.src=CW;
+/* Clockwork Arachnid video — media/clockwork-arachnid.mp4 */
+var CW='media/clockwork-arachnid.mp4',panel=$('.panel[data-p="arachnid"]');
+if(panel){var c=$('canvas',panel),sl=$('.slot',panel),vid=document.createElement('video');vid.className='plate cw-card-video';vid.muted=true;vid.loop=true;vid.autoplay=true;vid.playsInline=true;vid.preload='metadata';vid.setAttribute('aria-label','The Clockwork Arachnid mechanical spider animation');vid.src=CW;vid.addEventListener('canplay',function(){sl&&sl.remove()},{once:true});c.replaceWith(vid);var playCard=function(){var p=vid.play();p&&p.catch&&p.catch(function(){})};new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)playCard();else vid.pause()})},{threshold:.15}).observe(panel)}
+var detailVideo=$('.cw-detail-video');if(detailVideo){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=detailVideo.play();p&&p.catch&&p.catch(function(){})}else detailVideo.pause()})},{threshold:.15}).observe(detailVideo)}
 })();
 </script>

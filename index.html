@@ -1,5 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Abdullah Al Shafi</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2"><link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%20%20%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23d9381e'/%3E%20%20%3Cpath%20fill='%23f2efe9'%20fill-rule='evenodd'%20d='M32%2016%20L48%2048%20H41.5%20L38.5%2041.5%20H25.5%20L22.5%2048%20H16%20Z%20M32%2026.5%20L27.5%2037%20H36.5%20Z'/%3E%3C/svg%3E"><link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta name="theme-color" content="#0a0707">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Abdullah Al Shafi — independent 3D artist, motion designer and web developer in Bangladesh.">
@@ -190,9 +195,8 @@ section{position:relative}
 .k-body p{font-size:clamp(1.15rem,1.8vw,1.45rem);line-height:1.45;max-width:30ch}
 .k-body p+div{justify-self:end}
 @media (max-width:760px){.k-body{grid-template-columns:1fr}.k-body p+div{justify-self:start}}
-.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin-top:clamp(3rem,7vw,6rem)}
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin-top:clamp(3rem,7vw,6rem);align-items:start}
 .gal figure{position:relative;min-width:0}
-.gal{align-items:start}
 .gal .f1{grid-column:1/9}.gal .f2{grid-column:9/13}
 .gal .f3{grid-column:1/6}.gal .f4{grid-column:6/13}
 .gal .f5{grid-column:1/5}.gal .f6{grid-column:5/9}.gal .f7{grid-column:9/13}
@@ -614,6 +618,8 @@ html::-webkit-scrollbar-corner{background:transparent}
 
 </style>
 
+</head>
+<body>
 <div class="pg-wipe" id="pgw" aria-hidden="true"></div>
 <div class="pg" id="pg" data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch role="dialog" aria-modal="true" aria-label="Project" aria-hidden="true"></div>
 <div id="amb" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
@@ -1471,3 +1477,6 @@ if(panel){var c=$('canvas',panel),sl=$('.slot',panel),vid=document.createElement
 var detailVideo=$('.cw-detail-video');if(detailVideo){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=detailVideo.play();p&&p.catch&&p.catch(function(){})}else detailVideo.pause()})},{threshold:.15}).observe(detailVideo)}
 })();
 </script>
+
+</body>
+</html>

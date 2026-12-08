@@ -772,9 +772,6 @@ var kChars=[];$$('.k-title .sp').forEach(function(e){kChars=kChars.concat(split(
 
 /* ---------- smooth scroll ---------- */
 var lenis=null;
-try{ if(!RM&&window.Lenis){ lenis=new Lenis({lerp:.09,smoothWheel:true});window.__lenis=lenis;
-  if(ST) lenis.on('scroll',ST.update);
-  if(G) {G.ticker.add(function(t){lenis.raf(t*1000)});G.ticker.lagSmoothing(0)} else {(function r(t){lenis.raf(t);requestAnimationFrame(r)})(0)} } }catch(e){lenis=null}
 function goTo(target){ if(lenis) lenis.scrollTo(target,{duration:1.4,easing:function(t){return 1-Math.pow(1-t,4)}}); else (typeof target==='number'?scrollTo({top:target,behavior:RM?'auto':'smooth'}):document.querySelector(target).scrollIntoView({behavior:RM?'auto':'smooth'})) }
 $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(h.length>1&&document.querySelector(h)){e.preventDefault();goTo(h==='#top'?0:h)}})});
 $('#totop').addEventListener('click',function(){goTo(0)});

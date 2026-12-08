@@ -1250,7 +1250,7 @@ function plate(sel){var i=$(sel);return i?i.src:''}
 var IM={cepages:plate('.panel[data-p="cepages"] img'),cola:plate('.panel[data-p="cola"] img'),sword:plate('.panel[data-p="sword"] img'),khashab:plate('.panel img[alt^="Khashab"]')};
 var ARW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 var P={
-cepages:{n:'01',t:['Cépages','Parfums'],tag:['3D render','Product viz'],img:IM.cepages,art:'tall',
+cepages:{n:'01',t:['Cépages','Parfums'],tag:['3D render','Product viz'],img:IM.cepages,art:'tall',gallery:['media/Generate_different_angle_bottle_…_1508ed19_2K.jpg','media/Generate_different_bottle_angle_…_09ee6f0d_2K.jpg','media/match_this_kind_of_style_78d8dbe1_2K.jpg'],
  lead:'One cork cap, one slab of glass and a single warm light. The whole job is *making* glass *feel* like glass.',
  meta:[['Type','Product visualisation'],['Tools','Blender'],['Focus','Glass, cork, warm light'],['Format','Vertical 9:16']],
  zooms:[['Cork cap',50,31,2.4],['Label',51,66,2.6],['Glass edge',20,74,2.8]],
@@ -1316,6 +1316,7 @@ function build(id){var d=P[id];if(id==='arachnid'&&window.__cwImg){d.img=window.
  (d.stages?stagesHTML():'')+
  (d.img&&!d.stages&&!d.kh?'<figure class="pg-fig" data-tilt style="margin-top:clamp(3rem,7vw,6rem);aspect-ratio:'+(d.art==='wide'?'16/9':'4/5')+';max-width:'+(d.art==='wide'?'100%':'min(100%,640px)')+';margin-inline:'+(d.art==='wide'?'0':'auto')+'"><img src="'+d.img+'" alt="" loading="lazy"><figcaption><span class="m">Full frame</span><span class="m">'+esc(d.t.join(' '))+'</span></figcaption></figure>':'')+
  (d.vids?'<div class="pg-row r2">'+d.vids.map(function(v){return '<figure class="pg-fig" style="aspect-ratio:'+v[3]+'"><video muted loop playsinline preload="none" data-src="'+v[0]+'" poster="'+v[1]+'" aria-label="'+esc(v[2])+'"></video><figcaption><span class="m">'+esc(v[2])+'</span></figcaption></figure>'}).join('')+'</div>':'')+
+ (d.gallery?'<div class="pg-row r3 pg-perfume-gallery">'+d.gallery.map(function(src,i){return '<figure class="pg-fig" style="aspect-ratio:4/5"><img src="'+src+'" alt="Cépages Parfums perfume bottle render '+(i+1)+'" loading="lazy"><figcaption><span class="m">Bottle study · 0'+(i+1)+'</span><span class="m">Cépages Parfums</span></figcaption></figure>'}).join('')+'</div>':'')+
  (d.zooms?'<div class="pg-row r3">'+d.zooms.map(function(z){return '<figure class="pg-fig pg-det pg-zoom" style="--ox:'+z[1]+'%;--oy:'+z[2]+'%;--z:'+(z[3]+1)+';--z2:'+z[3]+'"><img src="'+d.img+'" alt="" loading="lazy"><figcaption><span class="m">Detail</span><span class="m">'+esc(z[0])+'</span></figcaption></figure>'}).join('')+'</div>':'')+
  (d.kh?khHTML():'')+'<div class="pg-stat">'+d.stats.map(function(s){return '<div><b data-n="'+esc(s[0])+'">'+esc(s[0])+'</b><span class="m">'+esc(s[1])+'</span></div>'}).join('')+'</div></section>'+
  '<button type="button" class="pg-next" id="pgnx" data-cur="Next"><span class="m">Next project · '+nx.n+' / '+ORDER.length+'</span><h3>'+esc(nx.t.join(' '))+'</h3>'+(nx.img?'<img src="'+nx.img+'" alt="">':'')+'<span class="ar">'+ARW+'</span></button></div>';

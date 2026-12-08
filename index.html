@@ -558,6 +558,60 @@ html::-webkit-scrollbar-corner{background:transparent}
   html::-webkit-scrollbar{display:none}
 }
 
+ 
+/* Mobile refinements: preserve the desktop composition; expose essential controls on touch. */
+.brand-group{display:flex;align-items:center;gap:.7rem;min-width:0}
+.phone-live{display:none;align-items:center;gap:.4rem;white-space:nowrap;font-size:.58rem;letter-spacing:.045em;color:rgba(255,255,255,.82)}
+.phone-live i{display:block;width:6px;height:6px;flex:none;border-radius:50%;background:#7bd88f;box-shadow:0 0 0 0 rgba(123,216,143,.5);animation:ping 2s infinite}
+.sound-mobile{display:none}
+@media (max-width:900px){
+  .hd .wrap{grid-template-columns:minmax(0,1fr) auto;gap:.6rem}
+  .phone-live{display:inline-flex}
+  .hd nav{gap:.2rem}
+  .hd nav .sound-mobile{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;margin:0 2px 0 .15rem;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);vertical-align:middle}
+  .hd nav .sound-mobile .wv{height:13px;gap:2px}
+  .hd nav .sound-mobile .wv i{width:2px}
+}
+@media (max-width:420px){
+  .brand-group{gap:.45rem}
+  .phone-live{font-size:.53rem}
+  .hd nav .sound-mobile{width:27px;height:27px;margin-left:0}
+}
+@media (max-width:350px){
+  .phone-live span{display:none}
+  .phone-live i{width:7px;height:7px}
+  .hd nav{gap:.12rem}
+  .hd nav .sound-mobile{width:25px;height:25px}
+}
+/* Consistent, slightly tighter vertical rhythm on compact screens. */
+@media (max-width:760px){
+  .sec-pad{padding-block:4.5rem}
+  .sites{gap:3.5rem;margin-top:3rem}
+  .gal{margin-top:3rem}
+  .sh{margin-bottom:2.25rem}
+}
+@media (max-width:600px){
+  .sec-pad{padding-block:4rem}
+  .end{padding-block:4.5rem 2.5rem}
+  .sites{gap:3rem;margin-top:2.75rem}
+  .gal{margin-top:2.75rem}
+  .mq{padding-block:2.25rem}
+}
+@media (max-width:420px){
+  .sec-pad{padding-block:3.5rem}
+  .end{padding-block:3.75rem 2rem}
+  .sites{gap:2.5rem;margin-top:2.25rem}
+  .gal{margin-top:2.25rem}
+  .sh{margin-bottom:1.75rem}
+  .hero .wrap{padding-top:6rem;padding-bottom:2rem}
+}
+/* Reduced-motion preference applies to the whole interface, not just selected components. */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+  html,body{scroll-behavior:auto!important}
+  .phone-live i{animation:none!important}
+}
+
 </style>
 
 <div class="pg-wipe" id="pgw" aria-hidden="true"></div>
@@ -571,9 +625,13 @@ html::-webkit-scrollbar-corner{background:transparent}
 <div class="cur hide" id="cur" aria-hidden="true"><i class="dot"></i><i class="ring"><span id="curl">View</span></i></div>
 
 <header class="hd" id="hd"><div class="wrap">
-  <a class="logo" href="#top" data-mag aria-label="Al Shafi"><svg viewBox="0 0 264 268" aria-hidden="true" style="height:.84em;width:auto;display:inline-block;vertical-align:baseline;margin-right:.03em"><polygon points="132,0 264,268 202,268 132,118 62,268 0,268" fill="currentColor"/></svg>l Shafi</a>
+  <div class="brand-group">
+    <a class="logo" href="#top" data-mag aria-label="Al Shafi"><svg viewBox="0 0 264 268" aria-hidden="true" style="height:.84em;width:auto;display:inline-block;vertical-align:baseline;margin-right:.03em"><polygon points="132,0 264,268 202,268 132,118 62,268 0,268" fill="currentColor"/></svg>l Shafi</a>
+    <span class="phone-live m"><i aria-hidden="true"></i><span>Open for projects</span></span>
+  </div>
   <nav aria-label="Main">
     <a href="#work" data-scr>Work</a><a href="#motion" data-scr class="opt">Motion</a><a href="#sites" data-scr class="opt">Sites</a><a href="#about" data-scr>About</a><a href="#contact" data-scr>Contact</a>
+    <button class="sound sound-mobile" id="sound-mobile" type="button" aria-pressed="false" aria-label="Turn interface sound on or off" title="Sound"><span class="wv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
   </nav>
   <div class="meta m" style="color:#fff"><span class="live">Open for projects</span><span id="clock">Dhaka --:--</span><button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Interface sound" title="Sound"><span class="wv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button></div>
 </div></header>
@@ -1206,10 +1264,10 @@ var FX={
 };
 window.__sfx=function(n,x){var a=ctx();if(!a||!FX[n])return;var t=performance.now();if(last[n]&&t-last[n]<(n==='tick'?70:n==='pluck'?35:90))return;last[n]=t;try{FX[n](a,x)}catch(e){}};
 })();
-var sb=$('#sound');
-function setSound(v){soundOn=v;sb.setAttribute('aria-pressed',String(v));try{localStorage.setItem('as-sound',v?'1':'0')}catch(e){}if(v){ac();AC&&AC.resume&&AC.resume();window.__blip(520,.15,'triangle',.06)}}
-if(sb){sb.setAttribute('aria-pressed',String(soundOn));sb.addEventListener('click',function(){setSound(!soundOn)});
-  var wake=function(){ac();AC&&AC.state==='suspended'&&AC.resume&&AC.resume();removeEventListener('pointerdown',wake,true);removeEventListener('keydown',wake,true)};addEventListener('pointerdown',wake,true);addEventListener('keydown',wake,true)}
+var soundButtons=$('.sound');
+function setSound(v){soundOn=v;soundButtons.forEach(function(b){b.setAttribute('aria-pressed',String(v))});try{localStorage.setItem('as-sound',v?'1':'0')}catch(e){}if(v){ac();AC&&AC.resume&&AC.resume();window.__blip(520,.15,'triangle',.06)}}
+soundButtons.forEach(function(b){b.setAttribute('aria-pressed',String(soundOn));b.addEventListener('click',function(){setSound(!soundOn)})});
+if(soundButtons.length){var wake=function(){ac();AC&&AC.state==='suspended'&&AC.resume&&AC.resume();removeEventListener('pointerdown',wake,true);removeEventListener('keydown',wake,true)};addEventListener('pointerdown',wake,true);addEventListener('keydown',wake,true)}
 $$('a,button').filter(function(el){return !el.matches('.panel,.win,.logo,.scroll-ind')}).forEach(function(el){el.addEventListener('mouseenter',function(){window.__blip(880,.05,'sine',.025)});el.addEventListener('click',function(){window.__blip(440,.09,'triangle',.05)})});
 
 /* ---------- ripple ---------- */

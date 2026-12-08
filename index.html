@@ -1269,11 +1269,11 @@ sword:{n:'03',t:['Blade on','the Hill'],tag:['3D environment','Blender'],img:IM.
  zooms:[['Hilt',82,24,2.6],['Wildflowers',60,82,2.4],['Mossy rock',77,56,2.2]],
  stats:[['1','Sword'],['100s','Flowers'],['16:9','Frame']],
  note:'Warm pink light on one side, cool teal on the other, and the sword is the only straight line in the picture.'},
-arachnid:{n:'04',t:['Clockwork','Arachnid'],tag:['Mechanical','3D concept'],img:'',art:'gears',slot:1,
- lead:'A *spider* made of *springs* and *gears*. Every part wants to move and none of it is for sale.',
- meta:[['Type','Concept'],['Tools','Blender'],['Focus','Gears, springs, rigging'],['Mood','Brass, oil, tiny sounds']],
- stats:[['8','Legs'],['∞','Teeth'],['0','Batteries']],
- note:'The gear wheel on this page is code, drawn live on a canvas. The spider is still crawling out of Blender.'},
+arachnid:{n:'04',t:['Clockwork','Arachnid'],tag:['3D animation','Mechanical study'],img:'',art:'video',videoSrc:'media/clockwork-arachnid.mp4',
+ lead:'A mechanical *arachnid* brought to life through detailed 3D animation. Form, movement and mechanical character come together in one motion study.',
+ meta:[['Type','3D animation'],['Tools','Blender'],['Focus','Mechanical design, motion'],['Format','Looping video']],
+ stats:[['01','Animation'],['3D','Blender'],['∞','Moving parts']],
+ note:'A motion study exploring the character and movement of a clockwork-inspired mechanical spider.'},
 khashab:{n:'05',t:['Khashab','Atelier'],tag:['Client study','Web + 3D'],img:IM.khashab,art:'wide',kh:1,
  lead:'A shop for *woodwork* that had to feel *warm*, considered and contemporary, so the site and every render share one language.',
  meta:[['Client','Khashab Atelier'],['Role','Web design, 3D art direction'],['Made','Website, 3D visuals, look dev'],['Status','Live']],
@@ -1304,7 +1304,7 @@ function stagesHTML(){var IMc=IM.cepages,IMo=IM.cola,IMs=IM.sword,IMk=IM.khashab
 function khHTML(){var t=document.getElementById('khtpl');if(!t)return '';var c=t.content;var g=c.querySelector('.gal'),m=c.querySelector('.k-meta'),b=c.querySelector('.k-body');if(!g)return '';
  return '<div class="pg-kh"><span class="m">Client study · 2025–26</span><h2 class="pg-kt" aria-label="A digital world made of wood.">A digital world made of <em>wood.</em></h2>'+(b?b.outerHTML:'')+g.outerHTML+'</div>'}
 function build(id){var d=P[id];if(id==='arachnid'&&window.__cwImg){d.img=window.__cwImg;d.art='wide';d.slot=0}var k=ORDER.indexOf(id),nx=P[ORDER[(k+1)%ORDER.length]],nid=ORDER[(k+1)%ORDER.length];
- var art=d.art==='video'?'<div class="pg-art wide" id="pgart"><video src="media/skull.mp4" poster="media/practice.jpg" autoplay muted loop playsinline aria-hidden="true"></video><span class="gl"></span></div>':d.art==='gears'?'<div class="pg-art" id="pgart"><canvas id="gear" aria-hidden="true"></canvas></div>':'<div class="pg-art '+(d.art==='wide'?'wide':'')+'" id="pgart"><img src="'+d.img+'" alt=""><span class="gl"></span></div>';
+ var art=d.art==='video'?'<div class="pg-art wide" id="pgart"><video src="'+d.videoSrc+'" autoplay muted loop playsinline preload="metadata" aria-label="Clockwork Arachnid 3D animation"></video><span class="gl"></span></div>':d.art==='gears'?'<div class="pg-art" id="pgart"><canvas id="gear" aria-hidden="true"></canvas></div>':'<div class="pg-art '+(d.art==='wide'?'wide':'')+'" id="pgart"><img src="'+d.img+'" alt=""><span class="gl"></span></div>';
  var bg=d.img?'<img class="bgm" src="'+d.img+'" alt="" aria-hidden="true">':'<div class="bgm" style="background:radial-gradient(60% 60% at 70% 40%,#7a4a14,#150b05)"></div>';
  var h='<canvas class="fx" id="pgfx" aria-hidden="true"></canvas>'+bar(k,ORDER.length,d.n)+'<div class="pg-s" id="pgs" data-lenis-prevent tabindex="-1">'+
  '<header class="pg-hero">'+bg+art+'<div class="pg-kick">'+d.tag.map(function(t){return '<span class="chip">'+esc(t)+'</span>'}).join('')+'<span class="m" style="color:rgba(255,255,255,.6)">Project '+d.n+'</span></div>'+
@@ -1312,7 +1312,7 @@ function build(id){var d=P[id];if(id==='arachnid'&&window.__cwImg){d.img=window.
  '<div class="pg-sub"><p>'+esc(d.note)+'</p>'+badge()+'</div></header>'+
  '<div class="pg-rb" aria-hidden="true">'+marquee(d.t.join(' '))+marquee(d.tag.join(' · '))+'</div>'+
  '<section class="pg-b"><div class="pg-in"><p class="pg-lead" id="pgl">'+leadHTML(d.lead)+'</p><ul class="pg-meta">'+d.meta.map(function(m,i){return '<li style="--i:'+i+'"><span class="m">'+esc(m[0])+'</span><span>'+esc(m[1])+'</span></li>'}).join('')+'</ul></div>'+
- (d.slot&&!d.img?'<figure class="pg-fig pg-clockwork" style="margin-top:clamp(3rem,7vw,6rem);aspect-ratio:16/9;overflow:hidden;border-radius:18px"><video class="cw-detail-video" src="media/clockwork-arachnid.mp4" muted autoplay loop playsinline preload="metadata" aria-label="The Clockwork Arachnid mechanical spider animation"></video><figcaption><span class="m">Mechanical study · Blender</span><span class="m">The Clockwork Arachnid</span></figcaption></figure>':'')+
+ 
  (d.stages?stagesHTML():'')+
  (d.img&&!d.stages&&!d.kh&&!d.gallery?'<figure class="pg-fig" data-tilt style="margin-top:clamp(3rem,7vw,6rem);aspect-ratio:'+(d.art==='wide'?'16/9':'4/5')+';max-width:'+(d.art==='wide'?'100%':'min(100%,640px)')+';margin-inline:'+(d.art==='wide'?'0':'auto')+'"><img src="'+d.img+'" alt="" loading="lazy"><figcaption><span class="m">Full frame</span><span class="m">'+esc(d.t.join(' '))+'</span></figcaption></figure>':'')+
  (d.vids?'<div class="pg-row r2">'+d.vids.map(function(v){return '<figure class="pg-fig" style="aspect-ratio:'+v[3]+'"><video muted loop playsinline preload="none" data-src="'+v[0]+'" poster="'+v[1]+'" aria-label="'+esc(v[2])+'"></video><figcaption><span class="m">'+esc(v[2])+'</span></figcaption></figure>'}).join('')+'</div>':'')+

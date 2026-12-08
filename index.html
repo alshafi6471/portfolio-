@@ -1269,7 +1269,7 @@ sword:{n:'03',t:['Blade on','the Hill'],tag:['3D environment','Blender'],img:IM.
  zooms:[['Hilt',82,24,2.6],['Wildflowers',60,82,2.4],['Mossy rock',77,56,2.2]],
  stats:[['1','Sword'],['100s','Flowers'],['16:9','Frame']],
  note:'Warm pink light on one side, cool teal on the other, and the sword is the only straight line in the picture.'},
-arachnid:{n:'04',t:['Clockwork','Arachnid'],tag:['3D animation','Mechanical study'],img:'',art:'video',videoSrc:'media/clockwork-arachnid.mp4',
+arachnid:{n:'04',t:['Clockwork','Arachnid'],tag:['3D animation','Mechanical study'],img:'https://raw.githubusercontent.com/alshafi6471/portfolio-/main/media/Screenshot%202026-12-08%20181127.png',art:'wide',videoSrc:'media/clockwork-arachnid.mp4',
  lead:'A mechanical *arachnid* brought to life through detailed 3D animation. Form, movement and mechanical character come together in one motion study.',
  meta:[['Type','3D animation'],['Tools','Blender'],['Focus','Mechanical design, motion'],['Format','Looping video']],
  stats:[['01','Animation'],['3D','Blender'],['∞','Moving parts']],
@@ -1313,7 +1313,7 @@ function build(id){var d=P[id];if(id==='arachnid'&&window.__cwImg){d.img=window.
  '<div class="pg-rb" aria-hidden="true">'+marquee(d.t.join(' '))+marquee(d.tag.join(' · '))+'</div>'+
  '<section class="pg-b"><div class="pg-in"><p class="pg-lead" id="pgl">'+leadHTML(d.lead)+'</p><ul class="pg-meta">'+d.meta.map(function(m,i){return '<li style="--i:'+i+'"><span class="m">'+esc(m[0])+'</span><span>'+esc(m[1])+'</span></li>'}).join('')+'</ul></div>'+
  
- (d.stages?stagesHTML():'')+
+ (d.stages?stagesHTML():'')+(id==='arachnid'?'<figure class="pg-fig pg-clockwork" style="margin-top:clamp(3rem,7vw,6rem);aspect-ratio:16/9"><video class="cw-detail-video" src="'+d.videoSrc+'" muted loop playsinline preload="metadata" aria-label="Clockwork Arachnid full 3D animation"></video><figcaption><span class="m">Full animation</span><span class="m">Clockwork Arachnid · Blender</span></figcaption></figure>':'')+
  (d.img&&!d.stages&&!d.kh&&!d.gallery?'<figure class="pg-fig" data-tilt style="margin-top:clamp(3rem,7vw,6rem);aspect-ratio:'+(d.art==='wide'?'16/9':'4/5')+';max-width:'+(d.art==='wide'?'100%':'min(100%,640px)')+';margin-inline:'+(d.art==='wide'?'0':'auto')+'"><img src="'+d.img+'" alt="" loading="lazy"><figcaption><span class="m">Full frame</span><span class="m">'+esc(d.t.join(' '))+'</span></figcaption></figure>':'')+
  (d.vids?'<div class="pg-row r2">'+d.vids.map(function(v){return '<figure class="pg-fig" style="aspect-ratio:'+v[3]+'"><video muted loop playsinline preload="none" data-src="'+v[0]+'" poster="'+v[1]+'" aria-label="'+esc(v[2])+'"></video><figcaption><span class="m">'+esc(v[2])+'</span></figcaption></figure>'}).join('')+'</div>':'')+
  (d.gallery?'<div class="pg-row r2 pg-perfume-gallery">'+d.gallery.map(function(src,i){return '<figure class="pg-fig" style="aspect-ratio:4/5"><img src="'+src+'" alt="Cépages Parfums perfume bottle render '+(i+1)+'" loading="lazy"><figcaption><span class="m">Bottle study · 0'+(i+1)+'</span><span class="m">Cépages Parfums</span></figcaption></figure>'}).join('')+'</div>':'')+

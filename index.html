@@ -609,6 +609,15 @@ html::-webkit-scrollbar-corner{background:transparent}
   .sh{margin-bottom:1.75rem}
   .hero .wrap{padding-top:6rem;padding-bottom:2rem}
 }
+/* Keep touch devices light: avoid permanent animation layers and expensive blur surfaces. */
+@media (max-width:760px) and (hover:none){
+  #amb i{animation:none!important}
+  .pg-hero .bgm{filter:brightness(.55)!important}
+  .lb{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .chip,.slot{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .ch,.pg-fig,.win{will-change:auto;transform-style:flat}
+}
+
 /* Reduced-motion preference applies to the whole interface, not just selected components. */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
@@ -1129,8 +1138,9 @@ vs.forEach(function(v){io.observe(v)})})();
     var top=faces[faces.length-1];if(top){x.save();x.beginPath();x.rect(x0,cy+top.ya,body,top.yb-top.ya);x.clip();x.fillStyle='rgba(255,236,220,'+(.25+.6*top.c)+')';x.font='600 '+Math.round(r*.55)+'px "JetBrains Mono",monospace';x.textBaseline='middle';
       var lbl=['HEXO-1HB','SIX SIDES','ZERO SERVERS','HB · PRO MAX','INFINITE CONTEXT','NOT FOR SALE'][top.i];x.fillText(lbl,x0+body*.18,cy+(top.ya+top.yb)/2);x.restore()}
   }
-  function loop(){if(vis){if(!drag){rot+=vel;vel+=(0.008-vel)*.02}draw()}requestAnimationFrame(loop)}
-  new IntersectionObserver(function(e){vis=e[0].isIntersecting},{rootMargin:'100px'}).observe(cv);
+  var pencilRaf=null;
+  function loop(){if(!vis){pencilRaf=null;return}if(!drag){rot+=vel;vel+=(0.008-vel)*.02}draw();pencilRaf=requestAnimationFrame(loop)}
+  new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!pencilRaf&&!matchMedia('(prefers-reduced-motion: reduce)').matches)pencilRaf=requestAnimationFrame(loop);else if(!vis&&pencilRaf){cancelAnimationFrame(pencilRaf);pencilRaf=null}} ,{rootMargin:'100px'}).observe(cv);
   var win=cv.closest('.win'),moved=0;
   win.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;moved=0});
   addEventListener('pointermove',function(e){if(!drag)return;var d=e.clientX-lx;lx=e.clientX;moved+=Math.abs(d);rot+=d*.012;vel=d*.012});
@@ -1139,7 +1149,7 @@ vs.forEach(function(v){io.observe(v)})})();
   win.addEventListener('dragstart',function(e){e.preventDefault()});
   addEventListener('scroll',function(){var r=cv.getBoundingClientRect(),p=1-Math.min(1,Math.max(0,(r.top+r.height/2)/innerHeight));sharp=.55+.45*p;if(hxs)hxs.textContent=Math.round(40+59*p)+'%'},{passive:true});
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){vel=0;rot=.5}
-  requestAnimationFrame(loop);
+  // The pencil animation starts only while its canvas is near the viewport.
 
   // khashab board
   var b=document.getElementById('board');if(b){var h='';for(var r2=0;r2<8;r2++)for(var c2=0;c2<8;c2++)h+='<i'+((r2+c2)%2?' class="d"':'')+'></i>';b.innerHTML=h;

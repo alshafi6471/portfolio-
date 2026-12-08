@@ -609,6 +609,22 @@ html::-webkit-scrollbar-corner{background:transparent}
   .sh{margin-bottom:1.75rem}
   .hero .wrap{padding-top:6rem;padding-bottom:2rem}
 }
+/* Mobile text safety: let long display copy wrap instead of clipping at the viewport edge. */
+@media (max-width:760px){
+  .hero h1,.k-title,.pg-h,.pg-kt,.st-title,.react,.mf p,.card h3,.s-copy h3{max-width:100%;min-width:0;overflow-wrap:anywhere;word-break:normal}
+  .pg-h .ln{overflow:visible}
+  .pg-in,.pg-stage,.site,.s-copy,.k-body,.card,.end{min-width:0}
+  .pg-meta li{grid-template-columns:minmax(5.5rem,6.5rem) minmax(0,1fr);gap:.75rem}
+  .vt figcaption{gap:.5rem;flex-wrap:wrap;align-items:flex-start;padding:.85rem}
+  .vt figcaption b{font-size:clamp(.95rem,5vw,1.25rem)}
+}
+@media (max-width:380px){
+  .hero h1{font-size:clamp(2.7rem,13vw,3.6rem)}
+  .k-title,.st-title{font-size:clamp(2.5rem,12vw,3.5rem)}
+  .pg-h{font-size:clamp(2.5rem,12vw,3.5rem)}
+  .pg-meta li{grid-template-columns:1fr;gap:.35rem}
+}
+
 /* Keep touch devices light: avoid permanent animation layers and expensive blur surfaces. */
 @media (max-width:760px) and (hover:none){
   #amb i{animation:none!important}
@@ -1100,8 +1116,8 @@ addEventListener('scroll',function(){if(t)return;t=requestAnimationFrame(functio
 
 /* ---------- motion clips: load + play only when visible ---------- */
 (function(){var vs=[].slice.call(document.querySelectorAll('.vt video'));if(!vs.length)return;
-var RMo=matchMedia('(prefers-reduced-motion: reduce)').matches;if(RMo)return;
-var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src){v.src=v.dataset.src}var pr=v.play();pr&&pr.catch&&pr.catch(function(){})}else{v.pause()}})},{threshold:.25,rootMargin:'80px'});
+var RMo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.getAttribute('src')&&v.dataset.src){v.src=v.dataset.src;v.load()}if(!RMo){var play=function(){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})};if(v.readyState>=2)play();else v.addEventListener('canplay',play,{once:true})}}else{v.pause()}})},{threshold:.12,rootMargin:'160px 0px'});
 vs.forEach(function(v){io.observe(v)})})();
 
 /* ---------- sites: hexo pencil, khashab board, tilt ---------- */

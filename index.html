@@ -1361,61 +1361,99 @@ if(FINE&&!RM){
     el.addEventListener('mouseleave',function(){el.style.transition='transform .6s cubic-bezier(.23,1,.32,1)';el.style.transform='';setTimeout(function(){el.style.transition=''},600)})});
 }
 
-/* ---------- monochrome topographic contour hero ---------- */
+/* ---------- animated, pointer-reactive topographic hero ---------- */
 (function(){
   var hero=document.querySelector('.hero'),canvas=document.getElementById('sh');
   if(!hero||!canvas)return;
-  var ctx=canvas.getContext('2d'),timer=0;
-  function draw(){
-    var rect=hero.getBoundingClientRect(),w=Math.max(1,rect.width),h=Math.max(1,rect.height);
-    var d=Math.min(window.devicePixelRatio||1,1.5);
-    canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
-    canvas.style.width=w+'px';canvas.style.height=h+'px';
-    ctx.setTransform(d,0,0,d,0,0);
-    ctx.clearRect(0,0,w,h);
-    ctx.fillStyle='#f0efeb';ctx.fillRect(0,0,w,h);
-    var centers=[
-      [-.02,.08,125,82], [.23,.01,88,68], [.62,.10,130,88], [.98,.18,112,85],
-      [.12,.39,130,105], [.48,.37,112,86], [.83,.43,145,110],
-      [-.04,.72,115,90], [.34,.69,142,100], [.68,.76,118,92], [1.02,.79,142,105],
-      [.18,1.02,125,90], [.52,1.04,130,100], [.86,1.04,125,90]
-    ];
-    ctx.strokeStyle='rgba(35,35,33,.88)';ctx.lineWidth=1.05;
+  var ctx=canvas.getContext('2d'),W=0,H=0,D=1,raf=0,last=0,t=0;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pointer={x:-1000,y:-1000,tx:-1000,ty:-1000,active:false};
+  var centers=[
+    [-.03,.08,132,94], [.24,.00,100,72], [.63,.10,145,98], [1.02,.18,120,94],
+    [.10,.40,145,112], [.49,.38,125,94], [.84,.44,158,120],
+    [-.04,.75,130,102], [.34,.70,154,112], [.69,.77,132,102], [1.03,.80,155,118],
+    [.18,1.03,138,98], [.52,1.04,145,110], [.87,1.04,140,102]
+  ];
+  function resize(){
+    var r=hero.getBoundingClientRect();
+    W=Math.max(1,r.width);H=Math.max(1,r.height);D=Math.min(window.devicePixelRatio||1,1.75);
+    canvas.width=Math.round(W*D);canvas.height=Math.round(H*D);
+    canvas.style.width=W+'px';canvas.style.height=H+'px';
+    ctx.setTransform(D,0,0,D,0,0);
+    paint(0);
+  }
+  function paint(dt){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#f0efeb';ctx.fillRect(0,0,W,H);
+    pointer.x+=(pointer.tx-pointer.x)*.075;
+    pointer.y+=(pointer.ty-pointer.y)*.075;
+    var px=pointer.x,py=pointer.y,reach=Math.min(W,H)*.28;
     centers.forEach(function(c,idx){
-      var cx=c[0]*w,cy=c[1]*h,rx=c[2],ry=c[3];
-      for(var ring=0;ring<5;ring++){
-        var scale=1+ring*.19;
+      var cx=c[0]*W+Math.sin(t*.16+idx*1.7)*7;
+      var cy=c[1]*H+Math.cos(t*.13+idx*1.2)*6;
+      var rx=c[2],ry=c[3];
+      for(var ring=0;ring<7;ring++){
+        var scale=.64+ring*.19;
         ctx.beginPath();
-        for(var j=0;j<=240;j++){
-          var a=j/240*Math.PI*2;
-          var wobble=1+.075*Math.sin(3*a+idx*1.7+ring*.22)+.045*Math.sin(5*a-idx*.8)+.025*Math.cos(8*a+ring);
-          var x=cx+Math.cos(a)*rx*scale*wobble+Math.sin(a*2+idx)*5;
-          var y=cy+Math.sin(a)*ry*scale*wobble+Math.cos(a*3-idx)*4;
+        for(var j=0;j<=220;j++){
+          var a=j/220*Math.PI*2;
+          var wave=Math.sin(a*3+idx*1.7+t*.34+ring*.18)*.075+
+                   Math.sin(a*5-idx*.8-t*.22)*.045+
+                   Math.cos(a*8+ring+t*.15)*.025;
+          var ox=Math.cos(a)*rx*scale*(1+wave);
+          var oy=Math.sin(a)*ry*scale*(1+wave);
+          var x=cx+ox,y=cy+oy;
+          if(pointer.active){
+            var dx=x-px,dy=y-py,dist=Math.sqrt(dx*dx+dy*dy);
+            if(dist<reach){var influence=Math.pow(1-dist/reach,2)*16;
+              x+=dx/(dist||1)*influence+Math.sin(t+idx)*influence*.18;
+              y+=dy/(dist||1)*influence;
+            }
+          }
           if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
         }
+        ctx.strokeStyle='rgba(48,46,42,'+(0.34+ring*.035)+')';
+        ctx.lineWidth=ring===0?1.15:.82;
         ctx.stroke();
       }
     });
-    /* A few small isolated contour islands add the fine-map detail. */
     [[.39,.17,15,9],[.67,.54,10,13],[.29,.83,17,10],[.91,.57,12,8],[.08,.91,8,12]].forEach(function(c,i){
       for(var ring=0;ring<3;ring++){
         ctx.beginPath();
         for(var j=0;j<=100;j++){
           var a=j/100*Math.PI*2,scale=1+ring*.75;
-          var wobble=1+.13*Math.sin(3*a+i)+.06*Math.cos(5*a-ring);
-          var x=c[0]*w+Math.cos(a)*c[2]*scale*wobble;
-          var y=c[1]*h+Math.sin(a)*c[3]*scale*wobble;
+          var wobble=1+.13*Math.sin(3*a+i+t*.2)+.06*Math.cos(5*a-ring-t*.14);
+          var x=c[0]*W+Math.cos(a)*c[2]*scale*wobble;
+          var y=c[1]*H+Math.sin(a)*c[3]*scale*wobble;
           if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
         }
-        ctx.stroke();
+        ctx.strokeStyle='rgba(48,46,42,.38)';ctx.lineWidth:.8;ctx.stroke();
       }
     });
   }
-  function resize(){clearTimeout(timer);timer=setTimeout(draw,80)}
+  function frame(now){
+    if(!last)last=now;
+    var dt=Math.min((now-last)/1000,.05);last=now;t+=dt;
+    paint(dt);
+    raf=requestAnimationFrame(frame);
+  }
+  function start(){if(!reduced&&!raf){last=0;raf=requestAnimationFrame(frame)}}
+  function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
+  hero.addEventListener('pointermove',function(e){
+    var r=hero.getBoundingClientRect();pointer.tx=e.clientX-r.left;pointer.ty=e.clientY-r.top;pointer.active=true;
+    if(reduced)paint(0);
+  },{passive:true});
+  hero.addEventListener('pointerleave',function(){pointer.active=false;pointer.tx=-1000;pointer.ty=-1000},{passive:true});
+  hero.addEventListener('pointerdown',function(e){
+    var r=hero.getBoundingClientRect();pointer.tx=e.clientX-r.left;pointer.ty=e.clientY-r.top;pointer.active=true;
+    if(reduced)paint(0);
+  },{passive:true});
   addEventListener('resize',resize,{passive:true});
-  if(window.ResizeObserver)new ResizeObserver(draw).observe(hero);
-  draw();
-})();
+  if(window.ResizeObserver)new ResizeObserver(resize).observe(hero);
+  document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else start()});
+  resize();start();
+  if(reduced)paint(0);
+})(); 
 /* ---------- generative plates for work panels ---------- */
 $$('canvas[data-plate]').forEach(function(c){
   var x=c.getContext('2d'),type=c.dataset.plate,W=0,H=0,vis=false,raf=null,t=0;

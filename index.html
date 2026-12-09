@@ -1370,10 +1370,8 @@ if(FINE&&!RM){
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pointer={x:-1000,y:-1000,tx:-1000,ty:-1000,active:false};
   var centers=[
-    [-.03,.08,132,94], [.24,.00,100,72], [.63,.10,145,98], [1.02,.18,120,94],
-    [.10,.40,145,112], [.49,.38,125,94], [.84,.44,158,120],
-    [-.04,.75,130,102], [.34,.70,154,112], [.69,.77,132,102], [1.03,.80,155,118],
-    [.18,1.03,138,98], [.52,1.04,145,110], [.87,1.04,140,102]
+    [-.02,.16,175,125], [.42,.03,150,105], [.98,.34,180,135],
+    [.08,.78,170,125], [.58,.66,185,135], [1.02,.94,165,120]
   ];
   function resize(){
     var r=hero.getBoundingClientRect();
@@ -1392,8 +1390,8 @@ if(FINE&&!RM){
       var cx=c[0]*W+Math.sin(t*.16+idx*1.7)*7;
       var cy=c[1]*H+Math.cos(t*.13+idx*1.2)*6;
       var rx=c[2],ry=c[3];
-      for(var ring=0;ring<7;ring++){
-        var scale=.64+ring*.19;
+      for(var ring=0;ring<4;ring++){
+        var scale=.78+ring*.30;
         ctx.beginPath();
         for(var j=0;j<=220;j++){
           var a=j/220*Math.PI*2;
@@ -1413,12 +1411,12 @@ if(FINE&&!RM){
           if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
         }
         ctx.strokeStyle='rgba(39,38,35,'+(0.62+ring*.035)+')';
-        ctx.lineWidth=ring===0?3.2:2.35;
+        ctx.lineWidth=ring===0?2.7:2.1;
         ctx.stroke();
       }
     });
-    [[.39,.17,15,9],[.67,.54,10,13],[.29,.83,17,10],[.91,.57,12,8],[.08,.91,8,12]].forEach(function(c,i){
-      for(var ring=0;ring<3;ring++){
+    [[.28,.28,12,8],[.78,.78,13,9]].forEach(function(c,i){
+      for(var ring=0;ring<2;ring++){
         ctx.beginPath();
         for(var j=0;j<=100;j++){
           var a=j/100*Math.PI*2,scale=1+ring*.75;

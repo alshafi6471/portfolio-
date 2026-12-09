@@ -1369,10 +1369,12 @@ if(FINE&&!RM){
   var ctx=canvas.getContext('2d'),W=0,H=0,D=1,t=0,last=0,raf=0;
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pointer={x:-9999,y:-9999,tx:-9999,ty:-9999,active:false};
-  var step=8,nx=0,ny=0,field=[],levels=[];
+  var step=8,nx=0,ny=0,field=[],levels=[],portrait=false;
   function resize(){
     var r=hero.getBoundingClientRect();
     W=Math.max(1,r.width);H=Math.max(1,r.height);
+    portrait=H>W*1.05;
+    step=portrait?10:8;
     D=Math.min(window.devicePixelRatio||1,1.5);
     canvas.width=Math.round(W*D);canvas.height=Math.round(H*D);
     canvas.style.width=W+'px';canvas.style.height=H+'px';
@@ -1383,7 +1385,9 @@ if(FINE&&!RM){
     draw();
   }
   function sample(x,y){
-    var u=x/W*13.5,v=y/H*7.5;
+    /* On phones, rotate the field's long axis to follow the portrait viewport. */
+    var u=portrait?y/H*11.5:x/W*13.5;
+    var v=portrait?x/W*6.5:y/H*7.5;
     var time=t;
     var warpX=Math.sin(v*1.45+time*.13)*.72+Math.sin(v*.62-u*.42-time*.08)*.34;
     var warpY=Math.cos(u*1.12-time*.11)*.62+Math.sin(u*.48+v*.7+time*.07)*.28;

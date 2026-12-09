@@ -958,6 +958,76 @@ html::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(166,107,67,
   .hero-foot p,.hero-foot .scroll-ind{color:#62594f}
 }
 
+
+/* Hero + parchment tone pass */
+:root{
+  --bg:#eee8dd;
+  --bg2:#e3dbce;
+  --fg:#211d18;
+}
+html,body{background-color:#eee8dd}
+body{
+  background-image:
+    radial-gradient(ellipse at 14% 9%,rgba(183,133,88,.16),transparent 36rem),
+    radial-gradient(ellipse at 88% 38%,rgba(111,139,122,.12),transparent 40rem),
+    linear-gradient(132deg,#eee7db 0%,#e9e2d6 48%,#e6e5dc 100%);
+}
+#amb{
+  background:
+    radial-gradient(ellipse at 13% 13%,rgba(179,126,79,.17),transparent 43%),
+    radial-gradient(ellipse at 86% 38%,rgba(111,139,122,.14),transparent 45%),
+    linear-gradient(132deg,#eee7db,#e7dfd2 58%,#e8e7de);
+}
+.hero{
+  background:
+    radial-gradient(ellipse at 18% 22%,rgba(190,145,99,.20),transparent 34%),
+    radial-gradient(ellipse at 78% 30%,rgba(131,153,137,.18),transparent 38%),
+    linear-gradient(118deg,#e7dece 0%,#eee8dc 48%,#e3e4db 100%);
+}
+#sh,#sh2{
+  opacity:.32;
+  mix-blend-mode:multiply;
+  filter:saturate(.78) contrast(.92);
+}
+.hero::after{
+  height:46%;
+  background:linear-gradient(to top,rgba(238,232,221,.98),rgba(238,232,221,.62) 42%,transparent);
+}
+.hero h1{color:#252019;text-shadow:0 1px 0 rgba(255,255,255,.18)}
+.hero h1 .accent{color:#9b6544}
+.hero-foot p{color:#51483e}
+.hero-foot .r{color:#74685a}
+.hero-foot .scroll-ind{color:#66594b}
+.hero-foot .scroll-ind b{background:rgba(64,49,34,.22)}
+.hero-foot .scroll-ind b::after{background:linear-gradient(to bottom,transparent,#a66b43)}
+.sw{
+  background:rgba(244,238,228,.76);
+  border-color:rgba(75,57,39,.14);
+  box-shadow:0 12px 32px rgba(58,43,27,.10),inset 0 1px rgba(255,255,255,.72);
+}
+.sw button{color:#65594d}
+.hero-foot .sw button{
+  background:rgba(244,238,228,.88);
+  color:#51463b;
+  box-shadow:inset 0 0 0 1px rgba(75,57,39,.15),0 10px 28px -14px rgba(40,30,20,.22);
+}
+.hero-foot .sw button[aria-pressed="true"]{
+  background:#9b6544;
+  color:#fff;
+  box-shadow:0 12px 30px -9px rgba(125,77,47,.42),inset 0 0 0 1px rgba(255,255,255,.22);
+}
+@media(max-width:760px){
+  .hero{
+    background:
+      radial-gradient(ellipse at 20% 20%,rgba(190,145,99,.18),transparent 42%),
+      radial-gradient(ellipse at 84% 36%,rgba(131,153,137,.14),transparent 44%),
+      linear-gradient(145deg,#e9e1d4,#eee8dd 58%,#e5e5dc);
+  }
+  #sh,#sh2{opacity:.24}
+  .hero .wrap{padding-top:6.5rem}
+  .hero-foot p{color:#51483e}
+}
+
 </style>
 
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">

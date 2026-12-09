@@ -1299,7 +1299,7 @@ var FX={
 };
 window.__sfx=function(n,x){var a=ctx();if(!a||!FX[n])return;var t=performance.now();if(last[n]&&t-last[n]<(n==='tick'?70:n==='pluck'?35:90))return;last[n]=t;try{FX[n](a,x)}catch(e){}};
 })();
-var soundButtons=$('.sound');
+var soundButtons=$$('.sound');
 function setSound(v){soundOn=v;soundButtons.forEach(function(b){b.setAttribute('aria-pressed',String(v))});try{localStorage.setItem('as-sound',v?'1':'0')}catch(e){}if(v){ac();AC&&AC.resume&&AC.resume();window.__blip(520,.15,'triangle',.06)}}
 soundButtons.forEach(function(b){b.setAttribute('aria-pressed',String(soundOn));b.addEventListener('click',function(){setSound(!soundOn)})});
 if(soundButtons.length){var wake=function(){ac();AC&&AC.state==='suspended'&&AC.resume&&AC.resume();removeEventListener('pointerdown',wake,true);removeEventListener('keydown',wake,true)};addEventListener('pointerdown',wake,true);addEventListener('keydown',wake,true)}

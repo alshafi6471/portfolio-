@@ -1041,6 +1041,26 @@ body{
 }
 
 
+
+/* Final contrast and glass navigation refinement */
+:root{
+  --dim:#62594f;
+  --faint:#766d62;
+}
+.m{color:var(--dim)}
+.hd{mix-blend-mode:normal!important}
+.hd nav{
+  background:rgba(250,247,242,.72)!important;
+  border:1px solid rgba(76,61,45,.12)!important;
+  box-shadow:0 10px 32px rgba(57,45,32,.10),inset 0 1px 0 rgba(255,255,255,.82)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(135%)!important;
+  backdrop-filter:blur(18px) saturate(135%)!important;
+}
+.hd nav a{color:#302a24!important}
+@media(hover:hover){
+  .hd nav a:hover{background:rgba(166,107,67,.13)!important}
+}
+
 /* Procedural animated contour background */
 .hero{
   position:relative;

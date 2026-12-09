@@ -1379,7 +1379,7 @@ if(FINE&&!RM){
     ctx.setTransform(D,0,0,D,0,0);
     nx=Math.ceil(W/step)+1;ny=Math.ceil(H/step)+1;
     field=new Float32Array(nx*ny);
-    levels=[];for(var v=-1.65;v<=1.651;v+=.22)levels.push(v);
+    levels=[];for(var v=-1.65;v<=1.651;v+=.29)levels.push(v);
     draw();
   }
   function sample(x,y){
@@ -1416,7 +1416,7 @@ if(FINE&&!RM){
         field[j*nx+i]=sample(x,y);
       }
     }
-    ctx.lineWidth=1.05;
+    ctx.lineWidth=1.55;
     ctx.lineCap='round';
     ctx.lineJoin='round';
     ctx.strokeStyle='rgba(42,43,39,.66)';

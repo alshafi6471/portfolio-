@@ -1049,6 +1049,18 @@ body{
 }
 .m{color:var(--dim)}
 .hd{mix-blend-mode:normal!important}
+.hd::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:rgba(250,247,242,.68);
+  border-bottom:1px solid rgba(76,61,45,.09);
+  box-shadow:0 8px 26px rgba(57,45,32,.055);
+  -webkit-backdrop-filter:blur(18px) saturate(135%);
+  backdrop-filter:blur(18px) saturate(135%);
+  pointer-events:none;
+}
 .hd nav{
   background:rgba(250,247,242,.72)!important;
   border:1px solid rgba(76,61,45,.12)!important;

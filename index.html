@@ -1391,30 +1391,30 @@ if(FINE&&!RM){
 (function(){
   var hero=document.querySelector('.hero'),canvas=document.getElementById('sh');
   if(!hero||!canvas)return;
-  var ctx=canvas.getContext('2d'),W=0,H=0,D=1,raf=0,last=0,t=0;
+  var ctx=canvas.getContext('2d',{alpha:true,desynchronized:true}),W=0,H=0,D=1,raf=0,last=0,t=0;
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var pointer={x:-9999,y:-9999,dx:0,dy:0,lastX:null,lastY:null};
-  var step=8,nx=0,ny=0,field=[],levels=[],portrait=false;
+  var pointer={x:-9999,y:-9999,tx:-9999,ty:-9999,dx:0,dy:0,lastX:null,lastY:null};
+  var step=12,nx=0,ny=0,field=[],levels=[],portrait=false;
   function resize(){
     var r=hero.getBoundingClientRect();
     W=Math.max(1,r.width);H=Math.max(1,r.height);
     portrait=H>W*1.05;
-    step=portrait?10:8;
-    D=Math.min(window.devicePixelRatio||1,1.5);
+    step=portrait?14:12;
+    D=Math.min(window.devicePixelRatio||1,1.25);
     canvas.width=Math.round(W*D);canvas.height=Math.round(H*D);
     canvas.style.width=W+'px';canvas.style.height=H+'px';
     ctx.setTransform(D,0,0,D,0,0);
     nx=Math.ceil(W/step)+1;ny=Math.ceil(H/step)+1;
     field=new Float32Array(nx*ny);
-    levels=[];for(var v=-1.65;v<=1.651;v+=.29)levels.push(v);
+    levels=[];for(var v=-1.65;v<=1.651;v+=.34)levels.push(v);
     draw();
   }
   function sample(x,y){
     /* A compact Gaussian influence deforms only the area around the pointer. */
     var dx=x-pointer.x,dy=y-pointer.y;
-    var influence=Math.exp(-(dx*dx+dy*dy)/(2*145*145));
-    x+=pointer.dx*influence*1.35;
-    y+=pointer.dy*influence*1.35;
+    var influence=Math.exp(-(dx*dx+dy*dy)/(2*135*135));
+    x+=pointer.dx*influence*1.05;
+    y+=pointer.dy*influence*1.05;
     var u=portrait?y/H*11.5:x/W*13.5;
     var v=portrait?x/W*6.5:y/H*7.5;
     var warpX=Math.sin(v*1.45+t*.13)*.72+Math.sin(v*.62-u*.42-t*.08)*.34;
@@ -1477,7 +1477,10 @@ if(FINE&&!RM){
     if(!last)last=now;
     var dt=Math.min((now-last)/1000,.05);last=now;
     t+=dt;
-    pointer.dx*=.88;pointer.dy*=.88;
+    var follow=1-Math.pow(.001,dt);
+    pointer.x+=(pointer.tx-pointer.x)*follow;
+    pointer.y+=(pointer.ty-pointer.y)*follow;
+    pointer.dx*=.90;pointer.dy*=.90;
     if(Math.abs(pointer.dx)<.01)pointer.dx=0;
     if(Math.abs(pointer.dy)<.01)pointer.dy=0;
     draw();
@@ -1492,11 +1495,11 @@ if(FINE&&!RM){
       pointer.dx=Math.max(-26,Math.min(26,x-pointer.lastX));
       pointer.dy=Math.max(-26,Math.min(26,y-pointer.lastY));
     }
-    pointer.x=x;pointer.y=y;pointer.lastX=x;pointer.lastY=y;
+    pointer.tx=x;pointer.ty=y;pointer.lastX=x;pointer.lastY=y;
     if(reduced)schedule();
   },{passive:true});
   hero.addEventListener('pointerleave',function(){
-    pointer.x=pointer.y=-9999;pointer.dx=pointer.dy=0;
+    pointer.tx=pointer.ty=-9999;pointer.dx=pointer.dy=0;
     pointer.lastX=pointer.lastY=null;draw();
   },{passive:true});
   addEventListener('resize',resize,{passive:true});

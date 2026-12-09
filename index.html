@@ -1041,23 +1041,12 @@ body{
 }
 
 
-/* Always-visible contour layer: remains visible even if canvas animation fails */
+/* Procedural animated contour background */
 .hero{
   position:relative;
   isolation:isolate;
   overflow:hidden;
   background:#efede7!important;
-}
-.hero::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  opacity:.9;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 620' fill='none'%3E%3Cg stroke='%23645d52' stroke-width='3.2' stroke-linecap='round' opacity='.78'%3E%3Cpath d='M-90 100C30 -40 210 -30 250 100S470 270 570 120 790 -20 990 100'/%3E%3Cpath d='M-110 135C15 -5 190 5 225 135S455 300 555 155 780 15 1010 135'/%3E%3Cpath d='M-130 170C0 30 170 40 200 170S440 330 540 190 770 50 1030 170'/%3E%3Cpath d='M-150 205C-15 65 150 75 175 205S425 360 525 225 760 85 1050 205'/%3E%3Cpath d='M-170 240C-30 100 130 110 150 240S410 390 510 260 750 120 1070 240'/%3E%3Cpath d='M-70 520C40 390 210 390 280 500S480 650 620 500 820 390 980 520'/%3E%3Cpath d='M-90 555C20 425 190 425 260 535S460 685 600 535 800 425 1000 555'/%3E%3Cpath d='M-110 590C0 460 170 460 240 570S440 720 580 570 780 460 1020 590'/%3E%3C/g%3E%3C/svg%3E");
-  background-size:900px 620px;
-  background-position:center;
 }
 .hero #sh{
   position:absolute;
@@ -1438,7 +1427,7 @@ if(FINE&&!RM){
           var y=c[1]*H+Math.sin(a)*c[3]*scale*wobble;
           if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
         }
-        ctx.strokeStyle='rgba(48,46,42,.62)';ctx.lineWidth:1.8;ctx.stroke();
+        ctx.strokeStyle='rgba(48,46,42,.62)';ctx.lineWidth=1.8;ctx.stroke();
       }
     });
   }

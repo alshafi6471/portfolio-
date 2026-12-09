@@ -1051,7 +1051,7 @@ body{
 .hero #sh{
   position:absolute;
   inset:0;
-  z-index:0;
+  z-index:1;
   display:block;
   width:100%;
   height:100%;
@@ -1384,7 +1384,7 @@ if(FINE&&!RM){
   }
   function paint(dt){
     ctx.clearRect(0,0,W,H);
-    ctx.fillStyle='#f0efeb';ctx.fillRect(0,0,W,H);
+    var wash=ctx.createLinearGradient(0,0,W,H);wash.addColorStop(0,'#f3f1ec');wash.addColorStop(.52,'#e9e7e1');wash.addColorStop(1,'#f1eee8');ctx.fillStyle=wash;ctx.fillRect(0,0,W,H);
     pointer.x+=(pointer.tx-pointer.x)*.075;
     pointer.y+=(pointer.ty-pointer.y)*.075;
     var px=pointer.x,py=pointer.y,reach=Math.min(W,H)*.28;
@@ -1412,8 +1412,8 @@ if(FINE&&!RM){
           }
           if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
         }
-        ctx.strokeStyle='rgba(48,46,42,'+(0.34+ring*.035)+')';
-        ctx.lineWidth=ring===0?1.15:.82;
+        ctx.strokeStyle='rgba(39,38,35,'+(0.62+ring*.035)+')';
+        ctx.lineWidth=ring===0?1.5:1.1;
         ctx.stroke();
       }
     });

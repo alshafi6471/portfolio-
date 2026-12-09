@@ -1387,13 +1387,13 @@ if(FINE&&!RM){
     el.addEventListener('mouseleave',function(){el.style.transition='transform .6s cubic-bezier(.23,1,.32,1)';el.style.transform='';setTimeout(function(){el.style.transition=''},600)})});
 }
 
-/* ---------- animated, pointer-reactive flowing contour field ---------- */
+/* ---------- still contour field with local fluid cursor interaction ---------- */
 (function(){
   var hero=document.querySelector('.hero'),canvas=document.getElementById('sh');
   if(!hero||!canvas)return;
-  var ctx=canvas.getContext('2d'),W=0,H=0,D=1,t=0,last=0,raf=0;
+  var ctx=canvas.getContext('2d'),W=0,H=0,D=1,raf=0,last=0;
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var drag={x:0,y:0,tx:0,ty:0,lastX:null,lastY:null};
+  var pointer={x:-9999,y:-9999,dx:0,dy:0,lastX:null,lastY:null};
   var step=8,nx=0,ny=0,field=[],levels=[],portrait=false;
   function resize(){
     var r=hero.getBoundingClientRect();
@@ -1410,19 +1410,20 @@ if(FINE&&!RM){
     draw();
   }
   function sample(x,y){
-    /* The contour field follows cursor movement as one gently dragged surface. */
-    x-=drag.x;y-=drag.y;
-    /* On phones, rotate the field's long axis to follow the portrait viewport. */
+    /* A compact Gaussian influence deforms only the area around the pointer. */
+    var dx=x-pointer.x,dy=y-pointer.y;
+    var influence=Math.exp(-(dx*dx+dy*dy)/(2*145*145));
+    x+=pointer.dx*influence*1.35;
+    y+=pointer.dy*influence*1.35;
     var u=portrait?y/H*11.5:x/W*13.5;
     var v=portrait?x/W*6.5:y/H*7.5;
-    var time=t;
-    var warpX=Math.sin(v*1.45+time*.13)*.72+Math.sin(v*.62-u*.42-time*.08)*.34;
-    var warpY=Math.cos(u*1.12-time*.11)*.62+Math.sin(u*.48+v*.7+time*.07)*.28;
+    var warpX=Math.sin(v*1.45)*.72+Math.sin(v*.62-u*.42)*.34;
+    var warpY=Math.cos(u*1.12)*.62+Math.sin(u*.48+v*.7)*.28;
     u+=warpX;v+=warpY;
-    return Math.sin(u*1.72+Math.sin(v*1.08+time*.035)*.9)
-      +.82*Math.cos(v*1.82+Math.sin(u*.83-time*.03)*.78)
-      +.48*Math.sin(u*1.13+v*1.37+Math.sin((u-v)*.48+time*.025)*.55)
-      +.22*Math.cos(u*2.45-v*1.8+time*.045);
+    return Math.sin(u*1.72+Math.sin(v*1.08)*.9)
+      +.82*Math.cos(v*1.82+Math.sin(u*.83)*.78)
+      +.48*Math.sin(u*1.13+v*1.37+Math.sin((u-v)*.48)*.55)
+      +.22*Math.cos(u*2.45-v*1.8);
   }
   function interp(a,b,va,vb,level){
     var den=vb-va,q=Math.abs(den)<1e-6?.5:(level-va)/den;
@@ -1431,8 +1432,6 @@ if(FINE&&!RM){
   }
   function draw(){
     ctx.clearRect(0,0,W,H);
-    drag.x+=(drag.tx-drag.x)*.12;
-    drag.y+=(drag.ty-drag.y)*.12;
     for(var j=0;j<ny;j++){
       var y=Math.min(j*step,H);
       for(var i=0;i<nx;i++){
@@ -1474,31 +1473,32 @@ if(FINE&&!RM){
       ctx.stroke();
     }
   }
-  function frame(now){
-    if(!last)last=now;
-    var dt=Math.min((now-last)/1000,.05);last=now;
-    /* Keep the contour geometry still; only pointer dragging moves the field. */
-    draw();raf=requestAnimationFrame(frame);
+  function frame(){
+    pointer.dx*=.86;pointer.dy*=.86;
+    if(Math.abs(pointer.dx)<.015)pointer.dx=0;
+    if(Math.abs(pointer.dy)<.015)pointer.dy=0;
+    draw();
+    if(pointer.dx||pointer.dy)raf=requestAnimationFrame(frame);
+    else raf=0;
   }
-  function start(){if(!reduced&&!raf){last=0;raf=requestAnimationFrame(frame);}}
-  function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}}
+  function schedule(){if(!raf)raf=requestAnimationFrame(frame);}
   hero.addEventListener('pointermove',function(e){
     if(e.pointerType==='touch')return;
-    if(drag.lastX!==null){
-      drag.tx=Math.max(-70,Math.min(70,drag.tx+(e.clientX-drag.lastX)*.42));
-      drag.ty=Math.max(-70,Math.min(70,drag.ty+(e.clientY-drag.lastY)*.42));
+    var r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    if(pointer.lastX!==null){
+      pointer.dx=Math.max(-26,Math.min(26,x-pointer.lastX));
+      pointer.dy=Math.max(-26,Math.min(26,y-pointer.lastY));
     }
-    drag.lastX=e.clientX;drag.lastY=e.clientY;
-    if(reduced)draw();
+    pointer.x=x;pointer.y=y;pointer.lastX=x;pointer.lastY=y;
+    schedule();
   },{passive:true});
   hero.addEventListener('pointerleave',function(){
-    drag.lastX=null;drag.lastY=null;drag.tx=0;drag.ty=0;
-    if(reduced)draw();
+    pointer.x=pointer.y=-9999;pointer.dx=pointer.dy=0;
+    pointer.lastX=pointer.lastY=null;draw();
   },{passive:true});
   addEventListener('resize',resize,{passive:true});
   if(window.ResizeObserver)new ResizeObserver(resize).observe(hero);
-  document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else start();});
-  resize();start();
+  resize();
 })(); 
 /* ---------- generative plates for work panels ---------- */
 $$('canvas[data-plate]').forEach(function(c){

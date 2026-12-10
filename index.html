@@ -59,7 +59,7 @@ html.has-cursor, html.has-cursor *{cursor:none!important}
 /* preloader */
 #loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:end start;padding:0 var(--gr) calc(env(safe-area-inset-bottom,0px) + 2rem) var(--gl);clip-path:inset(0 0 0 0)}
 #loader .n{font:800 clamp(5rem,22vw,18rem)/.8 var(--f-x);font-variation-settings:"wdth" 150;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-#loader .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,var(--steel),var(--cola),var(--brass));transform-origin:left;transform:scaleX(0)}
+#loader .bar{position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,#245b9c 0%,#d52f1d 52%,#f0a23a 100%);box-shadow:0 0 0 1px rgba(10,10,10,.22),0 0 14px rgba(213,47,29,.32);transform-origin:left;transform:scaleX(0)}
 #loader .tag{position:absolute;top:calc(env(safe-area-inset-top,0px) + 1.25rem);left:var(--gl);right:var(--gr);display:flex;justify-content:space-between}
 
 /* cursor */
